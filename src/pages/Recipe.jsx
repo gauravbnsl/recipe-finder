@@ -1,7 +1,7 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import "./Recipe.css"; // optional external stylesheet
+import "./Recipe.css";
 
 export default function Recipe() {
   const { id } = useParams();
@@ -13,42 +13,46 @@ export default function Recipe() {
         `https://www.themealdb.com/api/json/v1/1/lookup.php?i=${id}`
       );
       setRecipe(response.data.meals?.[0]);
-      console.log(response.data);
     }
     fetchRecipe();
   }, [id]);
 
   return (
-    <div className="recipe-container">
+    <div className="recipe-wrapper">
       {recipe && (
         <div className="recipe-card">
           <h1 className="recipe-title">{recipe.strMeal}</h1>
+
           <img
             src={recipe.strMealThumb}
             alt={recipe.strMeal}
             className="recipe-image"
           />
-          <div className="recipe-section">
-            <h3>Instructions</h3>
+
+          <section className="recipe-section">
+            <h2>Instructions</h2>
             <p>{recipe.strInstructions}</p>
-          </div>
-          <div className="recipe-section">
-            <h3>Ingredients</h3>
+          </section>
+
+          <section className="recipe-section">
+            <h2>Ingredients</h2>
             <ul className="ingredient-list">
               {Array.from({ length: 20 }, (_, i) => {
                 const ingredient = recipe[`strIngredient${i + 1}`];
                 const measure = recipe[`strMeasure${i + 1}`];
                 return ingredient ? (
                   <li key={i}>
-                    {measure} {ingredient}
+                    <span className="ingredient">{ingredient}</span> –{" "}
+                    <span className="measure">{measure}</span>
                   </li>
                 ) : null;
               })}
             </ul>
-          </div>
+          </section>
+
           {recipe.strYoutube && (
-            <div className="recipe-section">
-              <h3>Watch Tutorial</h3>
+            <section className="recipe-section">
+              <h2>Watch Tutorial</h2>
               <div className="video-container">
                 <iframe
                   src={`https://www.youtube.com/embed/${
@@ -60,7 +64,7 @@ export default function Recipe() {
                   allowFullScreen
                 ></iframe>
               </div>
-            </div>
+            </section>
           )}
         </div>
       )}
